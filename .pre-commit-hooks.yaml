@@ -1,0 +1,8 @@
+- id: womp
+  name: womp (works on my PC)
+  description: Finds what works only on your computer, before you push it
+  entry: womp --quiet
+  language: python
+  pass_filenames: false
+  always_run: true
+  stages: [pre-push]

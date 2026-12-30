@@ -1,0 +1,28 @@
+name: False alarm
+description: womp complains about something that works everywhere
+labels: [false alarm]
+body:
+  - type: textarea
+    attributes:
+      label: What did womp say?
+      description: Paste the finding. Remove names that should not be public.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: The file it talks about
+      description: The few lines around it are enough, or a link to the repository.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Why is it fine?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Version
+      description: The output of `womp --version`
+    validations:
+      required: true

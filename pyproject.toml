@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "womp-cli"
+description = "Works On My PC: finds what works only on your computer, before CI and your teammates do."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dynamic = ["version"]
+keywords = ["works-on-my-machine", "cli", "git", "ci", "linter", "onboarding", "portability", "pre-push"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+womp = "womp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bartlomiejBabij-dev/womp"
+Issues = "https://github.com/bartlomiejBabij-dev/womp/issues"
+Changelog = "https://github.com/bartlomiejBabij-dev/womp/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["womp", "womp.checks"]
+
+[tool.setuptools.dynamic]
+version = { attr = "womp.__version__" }

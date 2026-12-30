@@ -1,0 +1,26 @@
+name: womp - Works On My PC
+description: Finds what works only on somebody's computer, and shows it next to the lines of a pull request
+branding:
+  icon: alert-triangle
+  color: red
+
+inputs:
+  path:
+    description: A folder inside the repository
+    default: "."
+  args:
+    description: "More options, for example: --strict --skip windows-npm-script"
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        WOMP_PATH: ${{ inputs.path }}
+        WOMP_ARGS: ${{ inputs.args }}
+        PYTHONPATH: ${{ github.action_path }}
+      # Not "python -m womp": that would import modules from the repository that is being checked.
+      run: |
+        set -f  # the options may contain a *
+        "$(command -v python3 || command -v python)" "$PYTHONPATH/womp" --format github $WOMP_ARGS "$WOMP_PATH"

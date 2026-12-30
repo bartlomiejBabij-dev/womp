@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 570" width="840" height="570" role="img" aria-labelledby="t">
+  <title id="t">Output of womp: four things in a small project that work on one PC only, with the error that others see and the fix</title>
+  <style>text { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; fill: #e6edf3; white-space: pre }</style>
+  <rect x=".5" y=".5" width="839" height="569" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <circle cx="24" cy="22" r="6" fill="#ff5f57"/><circle cx="44" cy="22" r="6" fill="#febc2e"/><circle cx="64" cy="22" r="6" fill="#28c840"/>
+  <text x="12" y="60">  <tspan fill="#56d364">$</tspan> womp</text>
+  <text x="12" y="100">  <tspan font-weight="bold">womp</tspan>  <tspan fill="#8b949e">shop · 9 files · 21 checks</tspan></text>
+  <text x="12" y="140">  <tspan fill="#ff7b72" font-weight="bold">✗</tspan> <tspan font-weight="bold">src/App.tsx:1</tspan>  <tspan fill="#8b949e">case-mismatch</tspan></text>
+  <text x="12" y="160">    imports "./components/Button", but git has "button.tsx"</text>
+  <text x="12" y="180">    <tspan fill="#8b949e">they see</tspan>  Module not found: Can't resolve './components/Button'  (on Linux)</text>
+  <text x="12" y="200">    <tspan fill="#8b949e">fix</tspan>       git mv -f src/components/button.tsx src/components/Button.tsx</text>
+  <text x="12" y="240">  <tspan fill="#ff7b72" font-weight="bold">✗</tspan> <tspan font-weight="bold">src/App.tsx:2</tspan>  <tspan fill="#8b949e">ghost-file</tspan></text>
+  <text x="12" y="260">    imports "./settings.local", which git ignores (.gitignore:3)</text>
+  <text x="12" y="280">    <tspan fill="#8b949e">they see</tspan>  Module not found: Can't resolve './settings.local'</text>
+  <text x="12" y="300">    <tspan fill="#8b949e">fix</tspan>       commit src/settings.local.ts, or commit a template and mention it in the README</text>
+  <text x="12" y="340">  <tspan fill="#ff7b72" font-weight="bold">✗</tspan> <tspan font-weight="bold">scripts/deploy.sh</tspan>  <tspan fill="#8b949e">not-executable</tspan></text>
+  <text x="12" y="360">    is not executable in git, but .github/workflows/ci.yml:7 runs it</text>
+  <text x="12" y="380">    <tspan fill="#8b949e">they see</tspan>  scripts/deploy.sh: Permission denied</text>
+  <text x="12" y="400">    <tspan fill="#8b949e">fix</tspan>       git update-index --chmod=+x scripts/deploy.sh</text>
+  <text x="12" y="440">  <tspan fill="#ff7b72" font-weight="bold">✗</tspan> <tspan font-weight="bold">src/pay.ts:2</tspan>  <tspan fill="#8b949e">undocumented-env</tspan></text>
+  <text x="12" y="460">    reads PAYMENT_KEY: set in your .env, mentioned nowhere else</text>
+  <text x="12" y="480">    <tspan fill="#8b949e">they see</tspan>  PAYMENT_KEY is undefined, and an error that does not explain why</text>
+  <text x="12" y="500">    <tspan fill="#8b949e">fix</tspan>       add the names (not the values) to .env.example</text>
+  <text x="12" y="540">  <tspan fill="#ff7b72" font-weight="bold">womp womp.</tspan> 4 things work on your PC, and only there. <tspan fill="#8b949e">(0.03s)</tspan></text>
+</svg>

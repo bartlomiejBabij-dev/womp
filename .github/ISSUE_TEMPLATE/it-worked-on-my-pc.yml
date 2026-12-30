@@ -1,0 +1,20 @@
+name: It worked on my PC
+description: Something broke elsewhere, and womp could have told you
+labels: [new check]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What worked for you, and what did CI or your teammate see? The error message helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What was different on your PC?
+      placeholder: "Example: the file was there, but a global gitignore kept it out of git"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How could a program notice it?
+      description: Optional. Which two facts, on disk and in git, would prove it?
